@@ -1,8 +1,8 @@
 // My Balcony Diary - London Through My Window
 
+ArrayList<Observation> observations =
+  new ArrayList<Observation>();
 // Variables
-
-
 PFont myFont;
 PFont dataFont;
 
@@ -23,19 +23,21 @@ void setup() {
   dataFont = createFont("Avenir", 14);
 
   logTable = loadTable("Observations.csv", "header");
+  for (TableRow row : logTable.rows()) {
+    observations.add(new Observation(row));
+  }
 }
 
 // Draw
 void draw() {
 
-  // Read Row Values from CSV File
+  Observation observation = observations.get(currentRow);
 
-  TableRow row = logTable.getRow(currentRow);
-  String sky = row.getString("Sky");
-  String lights = row.getString("Lights");
-  int day = row.getInt("Day");
-  int timeMin = row.getInt("Time_Min");
-  String street = row.getString("Street");
+  String sky = observation.sky;
+  String lights = observation.lights;
+  int day = observation.day;
+  int timeMin = observation.timeMin;
+  String street = observation.street;
 
 
   // 1. Dynamic Sky Gradient
