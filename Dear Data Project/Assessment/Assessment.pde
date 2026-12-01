@@ -1,10 +1,7 @@
 // My Balcony Diary - London Through My Window
-// Music Credit : "Street City Traffic Voices Busy London" by mzui (Freesound)
-
-import processing.sound.*;
 
 // Variables
-SoundFile bgMusic;
+
 
 PFont myFont;
 PFont dataFont;
@@ -21,9 +18,6 @@ float cloudSpeed = 0.5;
 // Setup
 void setup() {
   size(600, 450);
-  bgMusic = new SoundFile(this, "CityStreetNoise.mp3");
-  bgMusic.loop();
-  bgMusic.amp(0.6);
 
   myFont = createFont("Zapfino", 16);
   dataFont = createFont("Avenir", 14);
