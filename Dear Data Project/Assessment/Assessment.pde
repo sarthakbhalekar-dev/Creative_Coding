@@ -212,19 +212,25 @@ void drawSky(String sky) {
   color bottomColor;
 
   if (isNight(sky)) {
-    topColor = color(10, 15, 45);
-    bottomColor = color(65, 70, 110);
-  } else if (sky.equals("Dusk") || sky.equals("Dawn")) {
-    topColor = color(75, 85, 155);
-    bottomColor = color(255, 155, 95);
-  } else if (sky.equals("Sunny") || sky.equals("Clear")) {
-    topColor = color(65, 145, 220);
-    bottomColor = color(195, 225, 250);
+    topColor = color(65, 65, 105);
+    bottomColor = color(145, 125, 165);
+  } else if (sky.contains("Dusk") ||
+    sky.contains("Sunset") ||
+    sky.contains("Dawn")) {
+    topColor = color(190, 155, 195);
+    bottomColor = color(255, 195, 170);
+  } else if (sky.equals("Sunny") ||
+    sky.equals("Clear")) {
+    topColor = color(155, 195, 225);
+    bottomColor = color(250, 215, 205);
+  } else if (sky.contains("Rain")) {
+    topColor = color(130, 145, 175);
+    bottomColor = color(195, 185, 200);
   } else {
-    topColor = color(95, 110, 135);
-    bottomColor = color(195, 200, 205);
+    topColor = color(165, 175, 195);
+    bottomColor = color(225, 210, 210);
   }
-
+  
   // Draw Horizontal Lines to Create the Gradient
   for (int y = 0; y < height; y++) {
     float amount = map(y, 0, height - 1, 0, 1);
