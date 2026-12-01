@@ -51,37 +51,86 @@ void draw() {
     cloudX = -150;
   }
 
-  // 3. Building Structure
+  
+  // 3. London Skyline
   noStroke();
-  // Main Building
+
+  // Background window colours respond to observations
+  color backgroundWindow;
+
+  if (lights.equals("On")) {
+    backgroundWindow = color(255, 220, 160);
+  } else {
+    backgroundWindow = color(75, 85, 110);
+  }
+
+  // LEFT BACKGROUND BUILDING
+  fill(135, 120, 145);
+  rect(65, 230, 125, 220);
+
+  // Left rooftop
+  fill(100, 90, 125);
+  triangle(55, 230, 200, 230, 127, 185);
+
+  // Left windows
+  fill(backgroundWindow);
+  rect(85, 260, 15, 22);
+  rect(125, 260, 15, 22);
+  rect(165, 260, 15, 22);
+  rect(85, 305, 15, 22);
+  rect(125, 305, 15, 22);
+  rect(165, 305, 15, 22);
+
+
+  // RIGHT BACKGROUND BUILDING
+  fill(120, 115, 150);
+  rect(405, 195, 130, 255);
+
+  // Right rooftop
+  fill(90, 85, 120);
+  triangle(395, 195, 545, 195, 470, 150);
+
+  // Right windows
+  fill(backgroundWindow);
+  rect(425, 225, 15, 22);
+  rect(465, 225, 15, 22);
+  rect(505, 225, 15, 22);
+  rect(425, 270, 15, 22);
+  rect(465, 270, 15, 22);
+  rect(505, 270, 15, 22);
+
+
+  // MAIN BUILDING
   fill(65, 70, 80);
   rect(230, 150, 140, height - 150);
-  // Building Roof
+
+  // Main building roof
   fill(50, 55, 65);
   rect(225, 140, 150, 15);
 
-  // 4. Window Lights
+  // Main building windows
   for (int floor = 0; floor < 5; floor++) {
     for (int column = 0; column < 3; column++) {
 
       int windowX = 245 + column * 40;
       int windowY = 170 + floor * 55;
 
-      // Window Frame
       fill(35, 40, 50);
       rect(windowX - 2, windowY - 2, 29, 34);
-      // Window Light
+
       if (lights.equals("On")) {
         fill(255, 220, 120);
       } else {
         fill(95, 110, 125);
       }
+
       rect(windowX, windowY, 25, 30);
-      // Window Divider
+
       stroke(45, 50, 60);
       strokeWeight(2);
       line(windowX + 12, windowY,
         windowX + 12, windowY + 30);
+
       noStroke();
     }
   }
@@ -230,7 +279,7 @@ void drawSky(String sky) {
     topColor = color(165, 175, 195);
     bottomColor = color(225, 210, 210);
   }
-  
+
   // Draw Horizontal Lines to Create the Gradient
   for (int y = 0; y < height; y++) {
     float amount = map(y, 0, height - 1, 0, 1);
@@ -248,3 +297,4 @@ void drawSky(String sky) {
 boolean isNight(String sky) {
   return sky.contains("Night");
 }
+
