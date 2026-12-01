@@ -111,8 +111,34 @@ void draw() {
 
   // Draw the Slider Track
   stroke(100);
-  strokeWeight(4);
+  strokeWeight(2);
   line(sliderLeft, sliderY, sliderRight, sliderY);
+
+  // Draw all 100 observation dots
+  for (int i = 0; i < observations.size(); i++) {
+
+    float dotX = map(i, 0, observations.size() - 1,
+      sliderLeft, sliderRight);
+
+    String dotSky = observations.get(i).sky;
+
+    if (dotSky.contains("Night")) {
+      fill(45, 55, 120);
+    } else if (dotSky.contains("Rain") ||
+      dotSky.contains("Cloudy") ||
+      dotSky.contains("Overcast")) {
+      fill(155, 175, 190);
+    } else if (dotSky.contains("Dawn") ||
+      dotSky.contains("Dusk") ||
+      dotSky.contains("Sunset")) {
+      fill(255, 155, 90);
+    } else {
+      fill(255, 220, 100);
+    }
+
+    noStroke();
+    ellipse(dotX, sliderY, 5, 5);
+  }
   // Map Current Observation to the Slider's Position
   float sliderX = map(currentRow, 0, logTable.getRowCount() - 1,
     sliderLeft, sliderRight);
