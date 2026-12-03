@@ -1,20 +1,19 @@
 // My Balcony Diary - London Through My Window
 
 ArrayList<Observation> observations = new ArrayList<Observation>();
-PFont myFont;
-PFont dataFont;
+PFont titleFont,dataFont,italicFont;
 Table logTable;
+
 int currentRow = 0;
-boolean draggingSlider = false;
-float sliderLeft = 40;
-float sliderRight = 560;
 float cloudX = 130;
 float cloudSpeed = 0.5;
 
 void setup() {
-  size(600, 450);
-  myFont = createFont("Zapfino", 16);
-  dataFont = createFont("Avenir", 14);
+  size(1000, 700);
+  smooth(8);
+  titleFont  = createFont("Georgia-BoldItalic", 24);
+  italicFont = createFont("Georgia-Italic", 14);
+  dataFont   = createFont("Avenir", 12);
 
   logTable = loadTable("Observations.csv", "header");
   for (TableRow row : logTable.rows()) {
@@ -78,8 +77,8 @@ void draw() {
   // 4. Data Display Text
 
   // Title
-  textFont(myFont);
-  textSize(18);
+  textFont(titleFont);
+  textSize(24);
   textAlign(LEFT);
   fill(isNight(sky) ? 235 : 30);
   text("My Balcony Diary", 20, 35);
@@ -95,47 +94,7 @@ void draw() {
     + "  |  Sky: " + sky
     + "  |  Street: " + street, width / 2, 68);
 
-  // 5. Slider to Navigate Through The Observations
-  float sliderY = 95;
 
-  // Slider Track
-  stroke(100);
-  strokeWeight(2);
-  line(sliderLeft, sliderY, sliderRight, sliderY);
-
-  // 100 Observation Dots
-  for (int i = 0; i < observations.size(); i++) {
-
-    float dotX = map(i, 0, observations.size() - 1,
-      sliderLeft, sliderRight);
-
-    String dotSky = observations.get(i).sky;
-
-    if (dotSky.contains("Night")) {
-      fill(45, 55, 120);
-    } else if (dotSky.contains("Rain") ||
-      dotSky.contains("Cloudy") ||
-      dotSky.contains("Overcast")) {
-      fill(155, 175, 190);
-    } else if (dotSky.contains("Dawn") ||
-      dotSky.contains("Dusk") ||
-      dotSky.contains("Sunset")) {
-      fill(255, 155, 90);
-    } else {
-      fill(255, 220, 100);
-    }
-
-    noStroke();
-    ellipse(dotX, sliderY, 5, 5);
-  }
-
-  // Map Observation Index to Slider Position
-  float sliderX = map(currentRow, 0, logTable.getRowCount() - 1,
-    sliderLeft, sliderRight);
-  // Draw the Slider's Handle
-  noStroke();
-  fill(255, 180, 70);
-  ellipse(sliderX, sliderY, 18, 18);
   // Display Current Observation Number
   textFont(dataFont);
   textAlign(CENTER);
@@ -146,12 +105,6 @@ void draw() {
 }
 
 //Custom Methods
-void updateSlider() {
-  float sliderPosition = constrain(mouseX, sliderLeft, sliderRight);
-
-  currentRow = round(map(sliderPosition, sliderLeft, sliderRight,
-    0, logTable.getRowCount() - 1)); // Zero Based Indexing
-}
 
 void drawCloud(float x, float y, String sky) {
   noStroke();
@@ -162,22 +115,12 @@ void drawCloud(float x, float y, String sky) {
 }
 
 void mousePressed() {
-  if (mouseY >= 80 && mouseY <= 110) {
-    draggingSlider = true;
-    updateSlider();
-  } else {
-    currentRow = (currentRow + 1) % logTable.getRowCount(); // Due to Zero Based Indexing
-  }
 }
 
 void mouseDragged() {
-  if (draggingSlider) {
-    updateSlider();
-  }
 }
 
 void mouseReleased() {
-  draggingSlider = false;
 }
 
 void drawSky(String sky) {
