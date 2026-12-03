@@ -1,10 +1,14 @@
 // My Balcony Diary - London Through My Window
 
 ArrayList<Observation> observations = new ArrayList<Observation>();
-PFont titleFont,dataFont,italicFont;
+
+PFont titleFont, dataFont, italicFont;
 Table logTable;
 
 int currentRow = 0;
+// Toggle with 'P'
+boolean autoPlay = false;
+int lastPlaySwitch = 0;
 float cloudX = 130;
 float cloudSpeed = 0.5;
 
@@ -22,6 +26,10 @@ void setup() {
 }
 
 void draw() {
+  if (autoPlay && millis() - lastPlaySwitch > 1300) {
+    currentRow = (currentRow + 1) % observations.size();
+    lastPlaySwitch = millis();
+  }
 
   Observation observation = observations.get(currentRow);
 
@@ -75,36 +83,33 @@ void draw() {
   }
 
   // 4. Data Display Text
-
-  // Title
-  textFont(titleFont);
-  textSize(24);
-  textAlign(LEFT);
-  fill(isNight(sky) ? 235 : 30);
-  text("My Balcony Diary", 20, 35);
-
-  // Observation Details
-  textFont(dataFont);
-  textSize(12);
-  textAlign(CENTER);
-  fill(isNight(sky) ? 235 : 30);
-
-  text("Day: " + day
-    + "  |  Time: " + formatTime(timeMin)
-    + "  |  Sky: " + sky
-    + "  |  Street: " + street, width / 2, 68);
-
-
-  // Display Current Observation Number
-  textFont(dataFont);
-  textAlign(CENTER);
-  textSize(12);
-  fill(isNight(sky) ? 235 : 30);
-  text("Observation " + (currentRow + 1)
-    + " / " + logTable.getRowCount(), width / 2, 125);
+  drawUI(observation);
 }
 
 //Custom Methods
+
+void drawUI(Observation obs) {
+  color txtCol = isNight(obs.sky) ? 235 : 30;
+
+  textFont(titleFont);
+  textSize(24);
+  textAlign(LEFT);
+  fill(txtCol);
+  text("My Balcony Diary", 20, 35);
+
+  textFont(dataFont);
+  textSize(12);
+  textAlign(CENTER);
+  fill(txtCol);
+  text("Day: " + obs.day
+    + "  |  Time: " + formatTime(obs.timeMin)
+    + "  |  Sky: " + obs.sky
+    + "  |  Street: " + obs.street, width / 2, 68);
+
+  text("Observation " + (currentRow + 1)
+    + " / " + observations.size()
+    + "   (← / → to step, P to " + (autoPlay ? "pause" : "auto-play") + ")", width / 2, 125);
+}
 
 void drawCloud(float x, float y, String sky) {
   noStroke();
@@ -112,6 +117,19 @@ void drawCloud(float x, float y, String sky) {
   ellipse(x, y, 100, 45);
   ellipse(x + 45, y - 10, 90, 55);
   ellipse(x + 85, y + 5, 100, 40);
+}
+
+void keyPressed() {
+  if (key == 'p' || key == 'P') {
+    autoPlay = !autoPlay;
+    lastPlaySwitch = millis();
+  } else if (keyCode == RIGHT) {
+    autoPlay = false;
+    currentRow = (currentRow + 1) % observations.size();
+  } else if (keyCode == LEFT) {
+    autoPlay = false;
+    currentRow = (currentRow - 1 + observations.size()) % observations.size();
+  }
 }
 
 void mousePressed() {
