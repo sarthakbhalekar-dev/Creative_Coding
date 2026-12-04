@@ -31,19 +31,27 @@ void draw() {
     lastPlaySwitch = millis();
   }
 
-  Observation observation = observations.get(currentRow);
+Observation obs = observations.get(currentRow);
+  String sky = obs.sky.toLowerCase();
+  boolean isNight = sky.contains("night");
 
-  String sky = observation.sky;
-  String lights = observation.lights;
-  int day = observation.day;
-  int timeMin = observation.timeMin;
-  String street = observation.street;
+  // Sky Background
+  if (isNight) {
+    background(28, 34, 72);
+  } else if (sky.contains("dusk") || sky.contains("sunset") || sky.contains("dawn")) {
+    background(168, 122, 180);
+  } else if (sky.contains("rain")) {
+    background(102, 118, 145);
+  } else if (sky.contains("cloudy") || sky.contains("overcast")) {
+    background(138, 152, 178);
+  } else {
+    background(115, 175, 225);
+  }
 
-  // 1. Dynamic Sky Gradient
-  drawSky(sky);
+  noStroke();
 
   // 2. Draw & Move the Cloud
-  drawCloud(cloudX, 190, sky);
+  drawCloud(cloudX, 190, isNight);
   cloudX += cloudSpeed;
   // Reset Cloud Position When It Moves Off-Screen
   if (cloudX > width + 100) {
@@ -52,7 +60,7 @@ void draw() {
 
   // 3. Building & Windows
   noStroke();
-  color windowColor = lights.equals("On") ? color(255, 220, 120) : color(95, 110, 125);
+  color windowColor = obs.lights.equals("On") ? color(255, 220, 120) : color(95, 110, 125);
 
   // Main Building
   fill(65, 70, 80);
@@ -83,13 +91,13 @@ void draw() {
   }
 
   // 4. Data Display Text
-  drawUI(observation);
+  drawUI(obs, isNight);
 }
 
 //Custom Methods
 
-void drawUI(Observation obs) {
-  color txtCol = isNight(obs.sky) ? 235 : 30;
+void drawUI(Observation obs, boolean isNight) {
+  color txtCol = isNight ? 235 : 30;
 
   textFont(titleFont);
   textSize(24);
@@ -111,9 +119,9 @@ void drawUI(Observation obs) {
     + "   (← / → to step, P to " + (autoPlay ? "pause" : "auto-play") + ")", width / 2, 125);
 }
 
-void drawCloud(float x, float y, String sky) {
+void drawCloud(float x, float y, boolean isNight) {
   noStroke();
-  fill(isNight(sky) ? 180 : 245); // Darken Cloud at Night
+  fill(isNight ? 180 : 245); // Darken Cloud at Night
   ellipse(x, y, 100, 45);
   ellipse(x + 45, y - 10, 90, 55);
   ellipse(x + 85, y + 5, 100, 40);
@@ -141,44 +149,7 @@ void mouseDragged() {
 void mouseReleased() {
 }
 
-void drawSky(String sky) {
-  color topColor;
-  color bottomColor;
 
-  if (isNight(sky)) {
-    topColor = color(65, 65, 105);
-    bottomColor = color(145, 125, 165);
-  } else if (sky.contains("Dusk") ||
-    sky.contains("Sunset") ||
-    sky.contains("Dawn")) {
-    topColor = color(190, 155, 195);
-    bottomColor = color(255, 195, 170);
-  } else if (sky.equals("Sunny") ||
-    sky.equals("Clear")) {
-    topColor = color(155, 195, 225);
-    bottomColor = color(250, 215, 205);
-  } else if (sky.contains("Rain")) {
-    topColor = color(130, 145, 175);
-    bottomColor = color(195, 185, 200);
-  } else {
-    topColor = color(165, 175, 195);
-    bottomColor = color(225, 210, 210);
-  }
-
-  // Draw Horizontal Lines to Create the Gradient
-  for (int y = 0; y < height; y++) {
-    float amount = map(y, 0, height - 1, 0, 1);
-    color blended = lerpColor(topColor, bottomColor, amount);
-
-    stroke(blended);
-    line(0, y, width, y);
-  }
-  noStroke();
-}
-
-boolean isNight(String sky) {
-  return sky.contains("Night");
-}
 
 String formatTime(int minutes) {
   int hours = minutes / 60;
