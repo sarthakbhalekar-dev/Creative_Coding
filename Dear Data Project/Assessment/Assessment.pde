@@ -14,6 +14,8 @@ float cloud1X = 150;
 float cloud2X = 620;
 
 float cabX = 520;
+float busX = 120;
+float carX = 820;
 
 void setup() {
   size(1000, 700);
@@ -260,6 +262,21 @@ void drawStreet(float roadY, String street, boolean lightsOn) {
     speed = 1.1;
   }
 
+  // Blue Car
+  if (traffic >= 2) {
+    fill(70, 95, 125);
+    rect(carX, roadY + 14, 64, 13, 4);
+    rect(carX + 12, roadY + 3, 38, 13, 4);
+    fill(18);
+    ellipse(carX + 14, roadY + 29, 13, 13);
+    ellipse(carX + 50, roadY + 29, 13, 13);
+
+    carX -= 1.4 * speed;
+    if (carX < -90) {
+      carX = width + 80;
+    }
+  }
+
   // Black Cab
   fill(26);
   rect(cabX, roadY + 42, 68, 14, 4);
@@ -273,6 +290,22 @@ void drawStreet(float roadY, String street, boolean lightsOn) {
   cabX += 1.3 * speed;
   if (cabX > width + 90) {
     cabX = -90;
+  }
+
+// Red Bus
+  if (traffic >= 2) {
+    fill(200, 25, 30);
+    rect(busX, roadY + 14, 115, 48, 5);
+    fill(240);
+    rect(busX, roadY + 38, 115, 3);
+    fill(25);
+    ellipse(busX + 25, roadY + 63, 17, 17);
+    ellipse(busX + 90, roadY + 63, 17, 17);
+
+    busX += 1.0 * speed;
+    if (busX > width + 140) {
+      busX = -150;
+    }
   }
 
   // Balcony Railing
