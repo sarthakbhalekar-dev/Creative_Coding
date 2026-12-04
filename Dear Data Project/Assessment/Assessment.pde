@@ -13,6 +13,8 @@ int lastPlaySwitch = 0;
 float cloud1X = 150;
 float cloud2X = 620;
 
+float cabX = 520;
+
 void setup() {
   size(1000, 700);
   titleFont = createFont("Georgia-Bold", 22);
@@ -247,6 +249,32 @@ void drawStreet(float roadY, String street, boolean lightsOn) {
     }
     rect(lx - 7, roadY - 78, 14, 10);
   }
+
+  // Traffic Level
+  String s = street.toLowerCase();
+  int traffic = 1;
+  float speed = 0.6;
+
+  if (s.contains("medium")) {
+    traffic = 2;
+    speed = 1.1;
+  }
+
+  // Black Cab
+  fill(26);
+  rect(cabX, roadY + 42, 68, 14, 4);
+  rect(cabX + 10, roadY + 30, 42, 14, 4);
+  fill(255, 175, 40);
+  rect(cabX + 27, roadY + 26, 10, 4);
+  fill(18);
+  ellipse(cabX + 15, roadY + 58, 14, 14);
+  ellipse(cabX + 53, roadY + 58, 14, 14);
+
+  cabX += 1.3 * speed;
+  if (cabX > width + 90) {
+    cabX = -90;
+  }
+
   // Balcony Railing
   float railTop = height - 32;
   fill(26, 28, 34);
