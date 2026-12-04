@@ -103,7 +103,7 @@ void draw() {
   boolean lightsOn = obs.lights.equals("On");
   float groundY = height - 112;
   drawBuildings(groundY, lightsOn);
-
+  drawStreet(groundY, obs.street, lightsOn);
   drawUI(obs, isNight);
 }
 
@@ -198,6 +198,29 @@ void drawBuildings(float groundY, boolean lightsOn) {
   for (int row = 0; row < 5; row++) {
     for (int col = 0; col < 4; col++) {
       rect(bX + 24 + col * 49, bY + 22 + row * 56, 30, 34);
+    }
+  }
+}
+
+void drawStreet(float roadY, String street, boolean lightsOn) {
+  stroke(25, 28, 35);
+  strokeWeight(1.5);
+
+  // Road & Pavement
+  fill(135, 135, 140);
+  rect(0, roadY, width, 15);
+  fill(44, 48, 55);
+  rect(0, roadY + 15, width, height - roadY - 15);
+
+  // Road Markings & Zebra Crossing
+  fill(225);
+  int zebraX = 480;
+  for (int y = int(roadY + 22); y <= int(roadY + 70); y += 12) {
+    rect(zebraX, y, 42, 6);
+  }
+  for (int x = 20; x < width; x += 75) {
+    if (x < zebraX - 45 || x > zebraX + 45) {
+      rect(x, roadY + 46, 38, 4);
     }
   }
 }
