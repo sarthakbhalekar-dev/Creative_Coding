@@ -8,6 +8,7 @@ Table logTable;
 int currentRow = 0;
 
 boolean autoPlay = false;
+boolean showClock = false;
 int lastPlaySwitch = 0;
 
 float cloud1X = 150;
@@ -107,6 +108,9 @@ void draw() {
   float groundY = height - 112;
   drawBuildings(groundY, lightsOn);
   drawStreet(groundY, obs.street, lightsOn);
+  if (showClock) {
+    drawClockOverlay();
+  }
   drawUI(obs, isNight);
 }
 
@@ -114,7 +118,7 @@ void draw() {
 
 void drawUI(Observation obs, boolean isNight) {
   noStroke();
-  if (isNight) {
+  if (isNight || showClock) {
     fill(245);
   } else {
     fill(30);
@@ -137,7 +141,11 @@ void drawUI(Observation obs, boolean isNight) {
   if (autoPlay) {
     playLabel = "Pause";
   }
-  text("<- / -> : Step | P : " + playLabel, width - 28, 26);
+  String clockLabel = "Clock Chart";
+  if (showClock) {
+    clockLabel = "Close Chart";
+  }
+  text("<- / -> : Step | P : " + playLabel + " | SPACE : " + clockLabel, width - 28, 26);
 }
 
 void drawCloud(float x, float y, float size) {
@@ -292,7 +300,7 @@ void drawStreet(float roadY, String street, boolean lightsOn) {
     cabX = -90;
   }
 
-// Red Bus
+  // Red Bus
   if (traffic >= 2) {
     fill(200, 25, 30);
     rect(busX, roadY + 14, 115, 48, 5);
@@ -320,7 +328,9 @@ void drawStreet(float roadY, String street, boolean lightsOn) {
 
 
 void keyPressed() {
-  if (key == 'p' || key == 'P') {
+  if (key == ' ') {
+    showClock = !showClock;
+  } else if (key == 'p' || key == 'P') {
     autoPlay = !autoPlay;
     lastPlaySwitch = millis();
   } else if (keyCode == RIGHT) {
@@ -330,6 +340,34 @@ void keyPressed() {
     autoPlay = false;
     currentRow = (currentRow - 1 + observations.size()) % observations.size();
   }
+}
+
+void drawClockOverlay() {
+  noStroke();
+  fill(12, 16, 40, 210);
+  rect(0, 75, width, height - 75);
+
+  float cx = width / 2;
+  float cy = height / 2 + 25;
+
+  // 12 Concentric Day Rings
+  noFill();
+  stroke(255, 45);
+  strokeWeight(1);
+  for (int d = 1; d <= 12; d++) {
+    ellipse(cx, cy, (60 + d * 18) * 2, (60 + d * 18) * 2);
+  }
+
+  // Clock Time Labels
+  noStroke();
+  fill(255, 195);
+  textFont(dataFont);
+  textAlign(CENTER, CENTER);
+  textSize(12);
+  text("00:00", cx, cy - 292);
+  text("12:00", cx, cy + 292);
+  text("06:00", cx + 305, cy);
+  text("18:00", cx - 305, cy);
 }
 
 String formatTime(int minutes) {
