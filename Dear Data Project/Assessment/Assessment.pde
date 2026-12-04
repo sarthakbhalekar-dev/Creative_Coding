@@ -174,6 +174,32 @@ void drawBuildings(float groundY, boolean lightsOn) {
       }
     }
   }
+  // Corner Cafe
+  fill(28, 68, 52);
+  rect(811, groundY - 66, 133, 66);
+  fill(winColor);
+  rect(821, groundY - 48, 83, 36);
+  fill(185, 45, 45);
+  rect(803, groundY - 54, 149, 12);
+
+  // Center Apartment Block
+  float bW = 230;
+  float bH = 315;
+  float bX = (width - bW) / 2;
+  float bY = groundY - bH;
+  
+  fill(218, 206, 184);
+  rect(bX, bY, bW, bH);
+  fill(175, 162, 140);
+  rect(bX - 8, bY - 14, bW + 16, 16);
+
+  // Center Apartment Windows
+  fill(winColor);
+  for (int row = 0; row < 5; row++) {
+    for (int col = 0; col < 4; col++) {
+      rect(bX + 24 + col * 49, bY + 22 + row * 56, 30, 34);
+    }
+  }
 }
 
 void keyPressed() {
