@@ -50,6 +50,26 @@ Observation obs = observations.get(currentRow);
 
   noStroke();
 
+  // Sun, Moon & Stars
+  float sunX = map(obs.timeMin, 0, 1440, 130, width - 130);
+  float sunY = 170;
+  if (obs.timeMin < 480 || obs.timeMin > 1080) {
+    sunY = 230;
+  }
+
+  if (isNight) {
+    randomSeed(42);
+    fill(255, 250, 220, 200);
+    for (int i = 0; i < 35; i++) {
+      ellipse(random(40, width - 40), random(80, 300), 3, 3);
+    }
+    fill(245, 242, 220);
+    ellipse(sunX, sunY, 34, 34);
+  } else if (!sky.contains("rain") && !sky.contains("overcast")) {
+    fill(255, 235, 160);
+    ellipse(sunX, sunY, 44, 44);
+  }
+
   // Moving Clouds
   if (isNight) {
     fill(170, 175, 200, 220);
@@ -66,6 +86,18 @@ Observation obs = observations.get(currentRow);
   }
   if (cloud2X > width + 140) {
     cloud2X = -160;
+  }
+
+  // Rain
+  if (sky.contains("rain")) {
+    stroke(215, 225, 245, 130);
+    strokeWeight(1.5);
+    for (int i = 0; i < 80; i++) {
+      float rx = random(width);
+      float ry = random(height - 30);
+      line(rx, ry, rx - 4, ry + 14);
+    }
+    noStroke();
   }
 
   // 3. Building & Windows
