@@ -15,9 +15,8 @@ float cloud2X = 620;
 
 void setup() {
   size(1000, 700);
-  smooth(8);
-  titleFont  = createFont("Georgia-BoldItalic", 24);
-  dataFont   = createFont("Avenir", 12);
+  titleFont = createFont("Georgia-Bold", 22);
+  dataFont = createFont("Avenir", 14);
 
   logTable = loadTable("Observations.csv", "header");
   for (TableRow row : logTable.rows()) {
@@ -110,26 +109,31 @@ void draw() {
 //Custom Methods
 
 void drawUI(Observation obs, boolean isNight) {
-  color txtCol = isNight ? 235 : 30;
+  noStroke();
+  if (isNight) {
+    fill(245);
+  } else {
+    fill(30);
+  }
 
+  // Title with Georgia-Bold
   textFont(titleFont);
-  textSize(24);
-  textAlign(LEFT);
-  fill(txtCol);
-  text("My Balcony Diary", 20, 35);
+  textSize(22);
+  textAlign(LEFT, TOP);
+  text("My Balcony Diary - Day " + obs.day + ", " + formatTime(obs.timeMin), 28, 20);
 
+  // Subtitle & Controls with Avenir
   textFont(dataFont);
-  textSize(12);
-  textAlign(CENTER);
-  fill(txtCol);
-  text("Day: " + obs.day
-    + "  |  Time: " + formatTime(obs.timeMin)
-    + "  |  Sky: " + obs.sky
-    + "  |  Street: " + obs.street, width / 2, 68);
+  textSize(13);
+  text("Observation #" + (currentRow + 1) + " of " + observations.size()
+    + " | " + obs.sky + " Sky | " + obs.street + " Traffic | Lights " + obs.lights.toLowerCase(), 28, 50);
 
-  text("Observation " + (currentRow + 1)
-    + " / " + observations.size()
-    + "   (← / → to step, P to " + (autoPlay ? "pause" : "auto-play") + ")", width / 2, 125);
+  textAlign(RIGHT, TOP);
+  String playLabel = "Auto-Play";
+  if (autoPlay) {
+    playLabel = "Pause";
+  }
+  text("<- / -> : Step | P : " + playLabel, width - 28, 26);
 }
 
 void drawCloud(float x, float y, float size) {
