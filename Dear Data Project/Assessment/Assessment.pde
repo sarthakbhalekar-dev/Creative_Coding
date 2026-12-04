@@ -31,7 +31,7 @@ void draw() {
     lastPlaySwitch = millis();
   }
 
-Observation obs = observations.get(currentRow);
+  Observation obs = observations.get(currentRow);
   String sky = obs.sky.toLowerCase();
   boolean isNight = sky.contains("night");
 
@@ -78,7 +78,7 @@ Observation obs = observations.get(currentRow);
   }
   drawCloud(cloud1X, 185, 1.0);
   drawCloud(cloud2X, 235, 0.8);
-  
+
   cloud1X += 0.45;
   cloud2X += 0.28;
   if (cloud1X > width + 140) {
@@ -100,39 +100,10 @@ Observation obs = observations.get(currentRow);
     noStroke();
   }
 
-  // 3. Building & Windows
-  noStroke();
-  color windowColor = obs.lights.equals("On") ? color(255, 220, 120) : color(95, 110, 125);
+  boolean lightsOn = obs.lights.equals("On");
+  float groundY = height - 112;
+  drawBuildings(groundY, lightsOn);
 
-  // Main Building
-  fill(65, 70, 80);
-  rect(230, 150, 140, height - 150);
-  fill(50, 55, 65);
-  rect(225, 140, 150, 15);
-
-  // Windows
-  strokeWeight(2);
-  for (int floor = 0; floor < 5; floor++) {
-    for (int column = 0; column < 3; column++) {
-      int windowX = 245 + column * 40;
-      int windowY = 170 + floor * 55;
-
-      // Window Frame
-      fill(35, 40, 50);
-      rect(windowX - 2, windowY - 2, 29, 34);
-
-      // Window Glass
-      fill(windowColor);
-      rect(windowX, windowY, 25, 30);
-
-      // Center Divider
-      stroke(45, 50, 60);
-      line(windowX + 12, windowY, windowX + 12, windowY + 30);
-      noStroke();
-    }
-  }
-
-  // 4. Data Display Text
   drawUI(obs, isNight);
 }
 
@@ -167,6 +138,44 @@ void drawCloud(float x, float y, float size) {
   ellipse(x + 102 * size, y + 5 * size, 114 * size, 45 * size);
 }
 
+void drawBuildings(float groundY, boolean lightsOn) {
+  stroke(25, 28, 35);
+  strokeWeight(1.5);
+
+  // Window Color (Based on Lights)
+  color winColor = color(165, 195, 215);
+  if (lightsOn) {
+    winColor = color(255, 220, 120);
+  }
+
+  // Left Houses
+  fill(158, 72, 60);
+  rect(50, groundY - 235, 145, 235);
+
+  fill(196, 174, 128);
+  rect(195, groundY - 220, 145, 220);
+
+  // Right Houses
+  fill(146, 68, 58);
+  rect(660, groundY - 230, 145, 230);
+
+  fill(184, 164, 124);
+  rect(805, groundY - 210, 145, 210);
+
+  // Windows for Side Houses
+  fill(winColor);
+  for (int row = 0; row < 3; row++) {
+    for (int col = 0; col < 2; col++) {
+      rect(76 + col * 62, groundY - 210 + row * 62, 30, 38);
+      rect(221 + col * 62, groundY - 195 + row * 62, 30, 38);
+      rect(686 + col * 62, groundY - 205 + row * 62, 30, 38);
+      if (row < 2) {
+        rect(833 + col * 62, groundY - 188 + row * 54, 28, 32);
+      }
+    }
+  }
+}
+
 void keyPressed() {
   if (key == 'p' || key == 'P') {
     autoPlay = !autoPlay;
@@ -179,17 +188,6 @@ void keyPressed() {
     currentRow = (currentRow - 1 + observations.size()) % observations.size();
   }
 }
-
-void mousePressed() {
-}
-
-void mouseDragged() {
-}
-
-void mouseReleased() {
-}
-
-
 
 String formatTime(int minutes) {
   int hours = minutes / 60;
