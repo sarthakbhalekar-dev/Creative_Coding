@@ -187,7 +187,7 @@ void drawBuildings(float groundY, boolean lightsOn) {
   float bH = 315;
   float bX = (width - bW) / 2;
   float bY = groundY - bH;
-  
+
   fill(218, 206, 184);
   rect(bX, bY, bW, bH);
   fill(175, 162, 140);
@@ -223,7 +223,28 @@ void drawStreet(float roadY, String street, boolean lightsOn) {
       rect(x, roadY + 46, 38, 4);
     }
   }
+  // Street Lamps
+  int[] lampX = {355, 645};
+  for (int i = 0; i < lampX.length; i++) {
+    int lx = lampX[i];
+    if (lightsOn) {
+      noStroke();
+      fill(255, 225, 140, 45);
+      triangle(lx, roadY - 72, lx - 35, roadY, lx + 35, roadY);
+      stroke(25, 28, 35);
+      strokeWeight(1.5);
+    }
+    fill(30);
+    rect(lx - 2, roadY - 68, 4, 68);
+    if (lightsOn) {
+      fill(255, 235, 150);
+    } else {
+      fill(170, 185, 195);
+    }
+    rect(lx - 7, roadY - 78, 14, 10);
+  }
 }
+
 
 void keyPressed() {
   if (key == 'p' || key == 'P') {
