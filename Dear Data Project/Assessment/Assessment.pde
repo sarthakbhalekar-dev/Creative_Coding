@@ -368,6 +368,20 @@ void drawClockOverlay() {
   text("12:00", cx, cy + 292);
   text("06:00", cx + 305, cy);
   text("18:00", cx - 305, cy);
+  // Plot Observations
+  for (int i = 0; i < observations.size(); i++) {
+    Observation o = observations.get(i);
+    PVector pos = clockPos(o, cx, cy);
+    float sz = o.street.toLowerCase().contains("medium") ? 9 : 6;
+    fill(240);
+    ellipse(pos.x, pos.y, sz, sz);
+  }
+}
+
+PVector clockPos(Observation o, float cx, float cy) {
+  float a = map(o.timeMin, 0, 1440, -HALF_PI, TWO_PI - HALF_PI);
+  float r = 60 + o.day * 18;
+  return new PVector(cx + cos(a) * r, cy + sin(a) * r);
 }
 
 String formatTime(int minutes) {
