@@ -2,13 +2,14 @@
 
 ArrayList<Observation> observations = new ArrayList<Observation>();
 
-PFont titleFont, dataFont, italicFont;
-Table logTable;
+PFont titleFont, dataFont;
 
+Table logTable;
 int currentRow = 0;
-// Toggle with 'P'
+
 boolean autoPlay = false;
 int lastPlaySwitch = 0;
+
 float cloudX = 130;
 float cloudSpeed = 0.5;
 
@@ -16,7 +17,6 @@ void setup() {
   size(1000, 700);
   smooth(8);
   titleFont  = createFont("Georgia-BoldItalic", 24);
-  italicFont = createFont("Georgia-Italic", 14);
   dataFont   = createFont("Avenir", 12);
 
   logTable = loadTable("Observations.csv", "header");
@@ -26,7 +26,7 @@ void setup() {
 }
 
 void draw() {
-  if (autoPlay && millis() - lastPlaySwitch > 1300) {
+  if (autoPlay && millis() - lastPlaySwitch > 500) {
     currentRow = (currentRow + 1) % observations.size();
     lastPlaySwitch = millis();
   }
