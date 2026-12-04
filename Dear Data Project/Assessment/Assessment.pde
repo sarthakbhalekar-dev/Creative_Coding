@@ -10,8 +10,8 @@ int currentRow = 0;
 boolean autoPlay = false;
 int lastPlaySwitch = 0;
 
-float cloudX = 130;
-float cloudSpeed = 0.5;
+float cloud1X = 150;
+float cloud2X = 620;
 
 void setup() {
   size(1000, 700);
@@ -50,12 +50,22 @@ Observation obs = observations.get(currentRow);
 
   noStroke();
 
-  // 2. Draw & Move the Cloud
-  drawCloud(cloudX, 190, isNight);
-  cloudX += cloudSpeed;
-  // Reset Cloud Position When It Moves Off-Screen
-  if (cloudX > width + 100) {
-    cloudX = -150;
+  // Moving Clouds
+  if (isNight) {
+    fill(170, 175, 200, 220);
+  } else {
+    fill(245, 245, 250, 225);
+  }
+  drawCloud(cloud1X, 185, 1.0);
+  drawCloud(cloud2X, 235, 0.8);
+  
+  cloud1X += 0.45;
+  cloud2X += 0.28;
+  if (cloud1X > width + 140) {
+    cloud1X = -160;
+  }
+  if (cloud2X > width + 140) {
+    cloud2X = -160;
   }
 
   // 3. Building & Windows
@@ -119,12 +129,10 @@ void drawUI(Observation obs, boolean isNight) {
     + "   (← / → to step, P to " + (autoPlay ? "pause" : "auto-play") + ")", width / 2, 125);
 }
 
-void drawCloud(float x, float y, boolean isNight) {
-  noStroke();
-  fill(isNight ? 180 : 245); // Darken Cloud at Night
-  ellipse(x, y, 100, 45);
-  ellipse(x + 45, y - 10, 90, 55);
-  ellipse(x + 85, y + 5, 100, 40);
+void drawCloud(float x, float y, float size) {
+  ellipse(x, y, 120 * size, 50 * size);
+  ellipse(x + 54 * size, y - 11 * size, 105 * size, 60 * size);
+  ellipse(x + 102 * size, y + 5 * size, 114 * size, 45 * size);
 }
 
 void keyPressed() {
@@ -157,4 +165,3 @@ String formatTime(int minutes) {
 
   return nf(hours, 2) + ":" + nf(mins, 2);
 }
-
