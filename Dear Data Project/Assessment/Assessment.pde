@@ -243,6 +243,14 @@ void drawStreet(float roadY, String street, boolean lightsOn) {
     }
     rect(lx - 7, roadY - 78, 14, 10);
   }
+  // Balcony Railing
+  float railTop = height - 32;
+  fill(26, 28, 34);
+  for (int x = 20; x < width; x += 48) {
+    rect(x, railTop, 5, 32);
+  }
+  fill(38, 40, 46);
+  rect(0, railTop - 6, width, 9);
 }
 
 
