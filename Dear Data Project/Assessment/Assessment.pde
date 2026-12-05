@@ -146,7 +146,7 @@ void drawUI(Observation obs, boolean isNight) {
   if (showClock) {
     clockLabel = "Close Chart";
   }
-  text("<- / -> : Step | P : " + playLabel + " | SPACE : " + clockLabel, width - 28, 26);
+  text("<- / -> : Step | P : " + playLabel + " | Space : " + clockLabel, width - 28, 26);
 }
 
 void drawCloud(float x, float y, float size) {
