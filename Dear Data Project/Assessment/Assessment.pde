@@ -94,6 +94,7 @@ void draw() {
 
   // Rain
   if (sky.contains("rain")) {
+    randomSeed(frameCount);
     stroke(215, 225, 245, 130);
     strokeWeight(1.5);
     for (int i = 0; i < 80; i++) {
