@@ -373,7 +373,11 @@ void drawClockOverlay() {
     Observation o = observations.get(i);
     PVector pos = clockPos(o, cx, cy);
     float sz = o.street.toLowerCase().contains("medium") ? 9 : 6;
-    fill(240);
+    if (o.lights.equals("On")) {
+      fill(255, 220, 100, 75);
+      ellipse(pos.x, pos.y, sz + 8, sz + 8);
+    }
+    fill(getSkyColor(o.sky), 240);
     ellipse(pos.x, pos.y, sz, sz);
   }
 }
@@ -382,6 +386,17 @@ PVector clockPos(Observation o, float cx, float cy) {
   float a = map(o.timeMin, 0, 1440, -HALF_PI, TWO_PI - HALF_PI);
   float r = 60 + o.day * 18;
   return new PVector(cx + cos(a) * r, cy + sin(a) * r);
+}
+
+color getSkyColor(String sky) {
+  String s = sky.toLowerCase();
+  if (s.contains("night")) return color(55, 70, 145);
+  if (s.contains("sunny")) return color(255, 205, 55);
+  if (s.contains("rain")) return color(70, 150, 225);
+  if (s.contains("overcast")) return color(135, 145, 165);
+  if (s.contains("cloudy")) return color(175, 190, 210);
+  if (s.contains("dusk") || s.contains("sunset") || s.contains("dawn")) return color(255, 140, 95);
+  return color(115, 195, 245);
 }
 
 String formatTime(int minutes) {
