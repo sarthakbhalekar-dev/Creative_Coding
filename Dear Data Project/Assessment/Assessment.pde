@@ -379,7 +379,21 @@ void drawClockOverlay() {
     }
     fill(getSkyColor(o.sky), 240);
     ellipse(pos.x, pos.y, sz, sz);
+    if (dist(mouseX, mouseY, pos.x, pos.y) < 8) {
+      currentRow = i;
+    }
+    if (i == currentRow) {
+      noFill();
+      stroke(255);
+      strokeWeight(2);
+      ellipse(pos.x, pos.y, sz + 9, sz + 9);
+      noStroke();
+    }
   }
+  textAlign(LEFT, BOTTOM);
+  fill(240, 210);
+  textSize(12);
+  text("Ring = Day (1-12)  |  Angle = Time  |  Size = Traffic  |  Glow = Lights On", 28, height - 22);
 }
 
 PVector clockPos(Observation o, float cx, float cy) {
